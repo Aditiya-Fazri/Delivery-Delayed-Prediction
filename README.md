@@ -2,6 +2,8 @@
 
 Model klasifikasi untuk memprediksi risiko keterlambatan pengiriman logistik, menggunakan hanya informasi yang sudah tersedia **sebelum** paket dikirim.
 
+**🔗 Coba aplikasinya langsung: [delivery-delayed-prediction.streamlit.app](https://delivery-delayed-prediction.streamlit.app/)**
+
 Take Home Test — Data Science & Machine Learning
 Aditiya Fazri Hidayat · Dibimbing.id Batch 41
 
@@ -13,7 +15,7 @@ Perusahaan logistik umumnya baru tahu sebuah pengiriman terlambat setelah kejadi
 
 ## Dataset
 
-Delivery Logistics Dataset — 25.000 baris, 15 kolom, disediakan sebagai bagian dari take home test.
+Delivery Logistics Dataset, 25.000 baris, 15 kolom, disediakan sebagai bagian dari take home test.
 
 - Missing value: 0 · Baris duplikat: 0
 - Distribusi target: 73,3% on-time / 26,7% delayed
@@ -26,7 +28,7 @@ Delivery Logistics Dataset — 25.000 baris, 15 kolom, disediakan sebagai bagian
 
 ## Temuan Kunci
 
-`delivery_mode` adalah fitur paling dominan (68,5% feature importance), tapi investigasi lebih lanjut menunjukkan express bukan lebih lambat secara operasional — waktu antar aktual hampir sama di semua layanan (~6,2 jam), yang beda cuma waktu yang dijanjikan (express 4,5 jam, jauh di bawah realitanya). Detail lengkap investigasi ini ada di notebook dan slide presentasi.
+`delivery_mode` adalah fitur paling dominan (68,5% feature importance), tapi investigasi lebih lanjut menunjukkan express bukan lebih lambat secara operasional, waktu antar aktual hampir sama di semua layanan (~6,2 jam), yang beda cuma waktu yang dijanjikan (express 4,5 jam, jauh di bawah realitanya). Detail lengkap investigasi ini ada di notebook dan slide presentasi.
 
 ## Hasil Model
 
@@ -80,6 +82,8 @@ docker run -p 8501:8501 delivery-delay
 ```
 
 ## Deployment
+
+Live demo: **[delivery-delayed-prediction.streamlit.app](https://delivery-delayed-prediction.streamlit.app/)**
 
 Aplikasi Streamlit menerima 8 parameter pengiriman dan mengeluarkan prediksi delayed/on-time beserta probability-nya. Fitur `distance_category` dihitung otomatis lewat fungsi yang sama persis dengan yang dipakai saat training, jadi definisinya konsisten. Environment dibungkus Docker supaya reproducible di mesin mana pun.
 
